@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>CodeLab</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="top">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">&lt;/&gt;</span>
+        <span class="brand-name">CodeLab</span>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="btnFiles" title="Arquivos e exemplos" aria-label="Arquivos e exemplos">
+          <svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.2l2 2h8.8A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>
+        </button>
+        <button class="icon-btn" id="btnTheme" title="Alternar tema" aria-label="Alternar tema">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <nav class="langs" id="langs"></nav>
+
+    <div class="filebar">
+      <button class="file-name" id="fileName" title="Renomear"></button>
+      <span class="saved" id="savedMark">salvo</span>
+      <div class="seg" role="tablist">
+        <button class="seg-btn active" data-view="editor" role="tab">Código</button>
+        <button class="seg-btn" data-view="run" role="tab">Execução</button>
+      </div>
+    </div>
+
+    <main class="views">
+      <section class="view view-editor active" id="viewEditor">
+        <div class="editor" id="editor">
+          <div class="gutter" id="gutter"></div>
+          <div class="code-wrap" id="codeWrap">
+            <pre class="hl" id="hl" aria-hidden="true"></pre>
+            <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea>
+          </div>
+        </div>
+        <div class="symbols" id="symbols"></div>
+      </section>
+
+      <section class="view view-run" id="viewRun">
+        <div class="run-head">
+          <span class="run-title" id="runTitle">Saída</span>
+          <span class="run-status" id="runStatus"></span>
+          <button class="text-btn" id="btnClear">Limpar</button>
+        </div>
+        <iframe id="htmlFrame" class="html-frame" sandbox="allow-scripts allow-modals allow-forms" title="Resultado HTML"></iframe>
+        <div class="console" id="console" tabindex="0"></div>
+      </section>
+    </main>
+
+    <button class="run-fab" id="btnRun" aria-label="Executar">
+      <svg viewBox="0 0 24 24"><path d="M8 5.5v13a.8.8 0 0 0 1.2.7l10.2-6.5a.8.8 0 0 0 0-1.4L9.2 4.8A.8.8 0 0 0 8 5.5z"/></svg>
+      <span>Executar</span>
+    </button>
+  </div>
+
+  <!-- Painel de arquivos -->
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <div class="sheet" id="sheet" aria-hidden="true">
+    <div class="sheet-grip"></div>
+    <div class="sheet-head">
+      <h2 id="sheetTitle">Arquivos</h2>
+      <button class="icon-btn" id="btnCloseSheet" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-actions">
+      <button class="pill" id="btnNew">+ Novo arquivo</button>
+      <button class="pill" id="btnSaveAs">Salvar cópia</button>
+      <button class="pill" id="btnShare">Compartilhar</button>
+    </div>
+    <h3>Meus arquivos</h3>
+    <ul class="list" id="fileList"></ul>
+    <h3>Exemplos</h3>
+    <ul class="list" id="exampleList"></ul>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/examples.js"></script>
+  <script src="js/portugol.js"></script>
+  <script src="js/highlight.js"></script>
+  <script src="js/runners.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.victorlanes.codelab'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.victorlanes.codelab'
+        minSdk 26
+        targetSdk 36
+        def runNumber = System.getenv('GITHUB_RUN_NUMBER') ?: '1'
+        versionCode Integer.parseInt(runNumber)
+        versionName '1.0.' + runNumber
+    }
+
+    // Chave fixa: as novas versões instalam por cima sem perder os códigos salvos
+    signingConfigs {
+        app {
+            storeFile file('codelab.keystore')
+            storePassword 'codelab123'
+            keyAlias 'codelab'
+            keyPassword 'codelab123'
+        }
+    }
+
+    buildTypes {
+        debug { signingConfig signingConfigs.app }
+        release {
+            signingConfig signingConfigs.app
+            minifyEnabled false
+        }
+    }
+
+    androidResources {
+        // Motores WebAssembly já são compactados; evita recompactar
+        noCompress += ['wasm', 'zip', 'woff2']
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
